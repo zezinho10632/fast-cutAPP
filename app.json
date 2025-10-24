@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "fastcut",
-    "slug": "fastcut",
+    "name": "FastCut Barbearia",
+    "slug": "fastcut-barbearia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,17 +13,30 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fastcut.barbearia"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.fastcut.barbearia",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "009bed93-8c59-4fc6-ad95-0f0957eff4dd"
+      }
+    },
+    "owner": "zezinho10632"
   }
 }
