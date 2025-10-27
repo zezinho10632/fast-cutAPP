@@ -10,6 +10,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Alert,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -81,10 +82,14 @@ export default function LoginScreen({ navigation }) {
       <LinearGradient colors={['#4a4a4a', '#2c2c2c']} style={styles.gradient}>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
-            <View style={styles.iconContainer}>
-              <Ionicons name="cut" size={50} color="#fff" />
+            <View style={styles.logoContainer}>
+              <Image 
+                source={require('../assets/fastcutlogo.jpeg')} 
+                style={styles.logo}
+                resizeMode="contain"
+              />
             </View>
-            <Text style={styles.title}>FastCut Barbearia</Text>
+            <Text style={styles.title}>FastCut</Text>
             <Text style={styles.subtitle}>Entre na sua conta</Text>
           </View>
 
@@ -190,14 +195,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 40,
   },
-  iconContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+  logoContainer: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
+    padding: 10,
+  },
+  logo: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
   },
   title: {
     fontSize: 32,

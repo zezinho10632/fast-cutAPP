@@ -1,54 +1,57 @@
-import { useState } from "react"
-import { View, Text, StyleSheet, TextInput, FlatList, SafeAreaView, StatusBar, ScrollView } from "react-native"
+import { useState, useEffect } from "react"
+import { View, Text, StyleSheet, TextInput, FlatList, SafeAreaView, StatusBar, ScrollView, Alert } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import BarberShopCard from "../components/BarberShopCard"
+import barbershopsService from "../api/barbershopsService"
 
 const HomeScreen = ({ navigation }) => {
   const [searchQuery, setSearchQuery] = useState("")
+  const [barberShops, setBarberShops] = useState([])
+  const [loading, setLoading] = useState(true)
 
-  // Dados de exemplo das barbearias
-  const barberShops = [
-    {
-      id: "1",
-      name: "Barbearia Premium",
-      image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800",
-      rating: 4.8,
-      reviewCount: 127,
-      averagePrice: 45,
-      distance: "1.2 km",
-      specialties: ["Corte", "Barba", "Sobrancelha"],
-    },
-    {
-      id: "2",
-      name: "The Barber Shop",
-      image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800",
-      rating: 4.9,
-      reviewCount: 203,
-      averagePrice: 55,
-      distance: "2.5 km",
-      specialties: ["Corte Premium", "Barba", "Tratamentos"],
-    },
-    {
-      id: "3",
-      name: "Classic Cuts",
-      image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800",
-      rating: 4.7,
-      reviewCount: 89,
-      averagePrice: 40,
-      distance: "3.1 km",
-      specialties: ["Corte Clássico", "Barba"],
-    },
-    {
-      id: "4",
-      name: "Modern Style Barber",
-      image: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800",
-      rating: 4.6,
-      reviewCount: 156,
-      averagePrice: 50,
-      distance: "1.8 km",
-      specialties: ["Corte Moderno", "Coloração", "Barba"],
-    },
-  ]
+  useEffect(() => {
+    loadBarbershops()
+  }, [])
+
+  const loadBarbershops = async () => {
+    try {
+      setLoading(true)
+      const response = await barbershopsService.getBarbershops()
+      
+      // Check if the service call was successful
+      if (!response.success) {
+        throw new Error(response.error || 'Erro ao buscar barbearias')
+      }
+      
+      // Transform API data to match component expectations
+      const transformedData = response.barbershops.map(shop => ({
+        id: shop.id,
+        name: shop.nome,
+        image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", // Default image for now
+        rating: shop.avaliacao_media,
+        reviewCount: shop.total_avaliacoes,
+        averagePrice: 35, // Default price for now
+        distance: "1.0 km", // Default distance for now
+        specialties: ["Corte", "Barba", "Tratamentos"], // Default specialties for now
+        endereco: shop.endereco,
+        cidade: shop.cidade,
+        estado: shop.estado,
+        cep: shop.cep,
+        telefone: shop.telefone,
+        ativa: shop.ativa
+      }))
+      
+      // Filter only active barbershops
+      const activeBarbershops = transformedData.filter(shop => shop.ativa)
+      setBarberShops(activeBarbershops)
+    } catch (error) {
+      console.error("Erro ao carregar barbearias:", error)
+      Alert.alert("Erro", "Não foi possível carregar as barbearias. Tente novamente.")
+      setBarberShops([]) // Set empty array on error
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const categories = [
     { id: "1", name: "Todos", icon: "grid-outline" },
@@ -114,10 +117,26 @@ const HomeScreen = ({ navigation }) => {
         data={filteredShops}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <BarberShopCard barberShop={item} onPress={() => console.log("Barbearia selecionada:", item.name)} />
+          <BarberShopCard 
+            barberShop={item} 
+            onPress={() => navigation.navigate('BarbershopDetail', { barbershopId: item.id })} 
+          />
         )}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
+        refreshing={loading}
+        onRefresh={loadBarbershops}
+        ListEmptyComponent={
+          loading ? (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>Carregando barbearias...</Text>
+            </View>
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>Nenhuma barbearia encontrada</Text>
+            </View>
+          )
+        }
       />
     </SafeAreaView>
   )
@@ -218,6 +237,17 @@ const styles = StyleSheet.create({
   listContainer: {
     padding: 20,
     paddingTop: 15,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 50,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: "#666",
+    textAlign: "center",
   },
 })
 

@@ -163,7 +163,7 @@ export default function RegisterScreen({ navigation }) {
             <View style={styles.iconContainer}>
               <Ionicons name="cut" size={50} color="#fff" />
             </View>
-            <Text style={styles.title}>FastCut Barbearia</Text>
+            <Text style={styles.title}>FastCut</Text>
             <Text style={styles.subtitle}>Crie sua conta</Text>
           </View>
 

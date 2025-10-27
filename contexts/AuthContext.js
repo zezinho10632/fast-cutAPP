@@ -38,26 +38,6 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     setLoading(true);
     try {
-      // Verificar credenciais de admin mockadas primeiro (acesso offline)
-      if (email === 'admin@barbearia.com' && password === 'admin123') {
-        const adminUser = {
-          id: 'admin-001',
-          nome: 'Administrador',
-          email: 'admin@barbearia.com',
-          tipo_usuario: 'admin',
-          sobrenome: 'Sistema',
-          telefone: '(11) 99999-9999'
-        };
-        
-        setUser(adminUser);
-        setIsAuthenticated(true);
-        return {
-          success: true,
-          message: 'Login de administrador realizado com sucesso!'
-        };
-      }
-      
-      // Tentar login normal via API
       const result = await authService.login(email, password);
       
       if (result.success) {
@@ -74,25 +54,6 @@ export const AuthProvider = ({ children }) => {
         };
       }
     } catch (error) {
-      // Se houver erro de conexão e as credenciais forem de admin, permitir acesso offline
-      if (email === 'admin@barbearia.com' && password === 'admin123') {
-        const adminUser = {
-          id: 'admin-001',
-          nome: 'Administrador',
-          email: 'admin@barbearia.com',
-          tipo_usuario: 'admin',
-          sobrenome: 'Sistema',
-          telefone: '(11) 99999-9999'
-        };
-        
-        setUser(adminUser);
-        setIsAuthenticated(true);
-        return {
-          success: true,
-          message: 'Login de administrador realizado com sucesso (modo offline)!'
-        };
-      }
-      
       return {
         success: false,
         error: 'Erro de conexão. Verifique sua internet e tente novamente.'

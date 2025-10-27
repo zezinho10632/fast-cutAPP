@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 
 const BarberShopCard = ({ barberShop, onPress }) => {
-  const { name, image, rating, reviewCount, averagePrice, distance, specialties } = barberShop
+  const { name, image, rating, reviewCount, averagePrice, distance, specialties, endereco, cidade, estado, telefone } = barberShop
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.9}>
@@ -39,6 +39,24 @@ const BarberShopCard = ({ barberShop, onPress }) => {
               <Text style={styles.specialtyText}>{specialty}</Text>
             </View>
           ))}
+        </View>
+
+        {/* Address and Phone */}
+        <View style={styles.infoContainer}>
+          {endereco && (
+            <View style={styles.infoRow}>
+              <Ionicons name="location-outline" size={14} color="#666" />
+              <Text style={styles.infoText} numberOfLines={1}>
+                {endereco}, {cidade} - {estado}
+              </Text>
+            </View>
+          )}
+          {telefone && (
+            <View style={styles.infoRow}>
+              <Ionicons name="call-outline" size={14} color="#666" />
+              <Text style={styles.infoText}>{telefone}</Text>
+            </View>
+          )}
         </View>
 
         {/* Rating and Price */}
@@ -154,6 +172,20 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#666",
     fontWeight: "500",
+  },
+  infoContainer: {
+    marginBottom: 12,
+  },
+  infoRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  infoText: {
+    fontSize: 12,
+    color: "#666",
+    marginLeft: 6,
+    flex: 1,
   },
   footer: {
     flexDirection: "row",
