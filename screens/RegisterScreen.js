@@ -50,16 +50,29 @@ export default function RegisterScreen({ navigation }) {
   const validateForm = () => {
     const newErrors = {}
 
+    // Validação do nome (máximo 100 caracteres, apenas letras)
     if (!name.trim()) {
       newErrors.name = "Nome é obrigatório"
+    } else if (name.length > 100) {
+      newErrors.name = "Nome deve ter no máximo 100 caracteres"
+    } else if (!/^[a-zA-ZÀ-ÿ\s]+$/.test(name)) {
+      newErrors.name = "Nome deve conter apenas letras"
     }
 
+    // Validação do sobrenome (máximo 100 caracteres, apenas letras)
     if (!surname.trim()) {
       newErrors.surname = "Sobrenome é obrigatório"
+    } else if (surname.length > 100) {
+      newErrors.surname = "Sobrenome deve ter no máximo 100 caracteres"
+    } else if (!/^[a-zA-ZÀ-ÿ\s]+$/.test(surname)) {
+      newErrors.surname = "Sobrenome deve conter apenas letras"
     }
 
+    // Validação do telefone (máximo 20 caracteres)
     if (!phone.trim()) {
       newErrors.phone = "Telefone é obrigatório"
+    } else if (phone.length > 20) {
+      newErrors.phone = "Telefone deve ter no máximo 20 caracteres"
     } else {
       // Remove formatação para validar apenas números
       const phoneNumbers = phone.replace(/\D/g, '')
@@ -68,16 +81,22 @@ export default function RegisterScreen({ navigation }) {
       }
     }
 
+    // Validação do email (máximo 255 caracteres)
     if (!email.trim()) {
       newErrors.email = "Email é obrigatório"
+    } else if (email.length > 255) {
+      newErrors.email = "Email deve ter no máximo 255 caracteres"
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       newErrors.email = "Email inválido"
     }
 
+    // Validação da senha (entre 6 e 255 caracteres)
     if (!password) {
       newErrors.password = "Senha é obrigatória"
     } else if (password.length < 6) {
       newErrors.password = "Senha deve ter pelo menos 6 caracteres"
+    } else if (password.length > 255) {
+      newErrors.password = "Senha deve ter no máximo 255 caracteres"
     }
 
     if (!confirmPassword) {
@@ -86,8 +105,10 @@ export default function RegisterScreen({ navigation }) {
       newErrors.confirmPassword = "Senhas não coincidem"
     }
 
-    if (!userType) {
-      newErrors.userType = "Selecione o tipo de conta"
+    // Validação do tipo de usuário
+    const validUserTypes = ['CLIENTE', 'BARBEIRO', 'ADMIN']
+    if (!userType || !validUserTypes.includes(userType)) {
+      newErrors.userType = "Selecione um tipo de usuário válido"
     }
 
     if (!acceptTerms) {
@@ -103,12 +124,13 @@ export default function RegisterScreen({ navigation }) {
 
     try {
       const userData = {
-        nome: name,
-        sobrenome: surname,
+        nome: name.trim(),
+        sobrenome: surname.trim(),
         telefone: phone,
-        email: email,
+        email: email.trim().toLowerCase(),
         senha: password,
-        tipo_usuario: userType
+        fotoPerfil: null, // Campo opcional
+        tipoUsuario: userType
       }
 
       const result = await register(userData)
@@ -116,7 +138,7 @@ export default function RegisterScreen({ navigation }) {
       if (result.success) {
         Alert.alert(
           "Sucesso!",
-          "Conta criada com sucesso!",
+          result.message || "Conta criada com sucesso!",
           [
             {
               text: "OK",

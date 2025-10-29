@@ -46,9 +46,16 @@ export default function LoginScreen({ navigation }) {
   };
 
   const handleLogin = async () => {
+    console.log('🔍 [LoginScreen] Valores dos campos:');
+    console.log('📧 Email:', email);
+    console.log('🔐 Password:', password);
+    console.log('📏 Email length:', email?.length);
+    console.log('📏 Password length:', password?.length);
+    
     if (!validateForm()) return;
 
     try {
+      console.log('🚀 [LoginScreen] Chamando login com:', { email, password });
       const result = await login(email, password);
       
       if (result.success) {
@@ -60,12 +67,10 @@ export default function LoginScreen({ navigation }) {
         setPassword('');
         setErrors({});
         
-        // Redirecionar para a homepage após login bem-sucedido
-        setTimeout(() => {
-          navigation.navigate('Home');
-        }, 1500); // Aguarda 1.5s para mostrar a mensagem de sucesso
+        // A navegação será controlada automaticamente pelo estado de autenticação
+        // Não é necessário navegar manualmente
       } else {
-        Alert.alert('Erro', result.error);
+        Alert.alert('Erro de Login', result.error);
       }
     } catch (error) {
       Alert.alert('Erro', 'Erro inesperado. Tente novamente.');

@@ -5,13 +5,13 @@ import { Ionicons } from '@expo/vector-icons';
 const UserTypeSelector = ({ selectedType, onTypeSelect }) => {
   const userTypes = [
     {
-      id: 'cliente',
+      id: 'CLIENTE',
       title: 'Cliente',
       description: 'Agendar serviços de barbearia',
       icon: 'person-outline'
     },
     {
-      id: 'barbeiro',
+      id: 'BARBEIRO',
       title: 'Barbeiro',
       description: 'Oferecer serviços profissionais',
       icon: 'cut-outline'

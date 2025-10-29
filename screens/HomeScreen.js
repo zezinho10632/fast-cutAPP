@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { View, Text, StyleSheet, TextInput, FlatList, SafeAreaView, StatusBar, ScrollView, Alert } from "react-native"
+import { View, Text, StyleSheet, TextInput, FlatList, SafeAreaView, StatusBar, ScrollView, Alert, TouchableOpacity } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import BarberShopCard from "../components/BarberShopCard"
 import barbershopsService from "../api/barbershopsService"
@@ -75,9 +75,12 @@ const HomeScreen = ({ navigation }) => {
             <Text style={styles.greeting}>Olá, Bem-vindo!</Text>
             <Text style={styles.subtitle}>Encontre sua barbearia ideal</Text>
           </View>
-          <View style={styles.profileIcon}>
+          <TouchableOpacity 
+            style={styles.profileIcon}
+            onPress={() => navigation.navigate('Profile')}
+          >
             <Ionicons name="person-circle-outline" size={40} color="#8B7355" />
-          </View>
+          </TouchableOpacity>
         </View>
 
         {/* Search Bar */}
